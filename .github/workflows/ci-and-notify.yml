@@ -1,0 +1,35 @@
+name: Lint Skills & Notify Consumers
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run strict Antigravity skill linter
+        run: python3 scripts/lint-skills.py .
+
+  notify:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch submodule sync to consumer repositories
+        env:
+          DISPATCH_TOKEN: ${{ secrets.SUBMODULE_SYNC_TOKEN }}
+        run: |
+          if [ -z "$DISPATCH_TOKEN" ]; then
+            echo "SUBMODULE_SYNC_TOKEN not configured; consumers will sync via scheduled workflow."
+            exit 0
+          fi
+          for repo in aphrody ay gs nie shenron; do
+            curl -sS -X POST \
+              -H "Authorization: Bearer ${DISPATCH_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/aphrody-labs/${repo}/dispatches" \
+              -d '{"event_type":"agents-submodules-updated","client_payload":{"source":"aphrody-skills"}}' || true
+          done
