@@ -12,9 +12,9 @@ description: "Compose Material 3 1.5.0 stable (Expressive), Jetpack Compose 1.13
 - **Target**: Android library on androidx material3 (the only target of 1.5.0). No stable Compose Multiplatform port is based on 1.5.0 (CMP `1.12.2` ships material3 `1.12.0-alpha03` = androidx `1.5.0-alpha22`; `1.13.0-rc01` = androidx `1.5.0-rc01`).
 - **Theme (standing rule: `docs/agents/queue/m3-is-the-brand.md`)**: Material 3 itself is the brand. Use `androidx.compose.material3.MaterialTheme` directly with baseline `lightColorScheme()` / `darkColorScheme()` and optional device dynamic colour (as in `android/nowinandroid` `core/designsystem` `NiaTheme`). Do not add custom brand seeds or wrapper theme layers (legacy `com.aphrody:aphrody-theme` / `AphrodyExpressiveTheme` are deprecated and queued for purge).
 - **Aphrody Labs Libraries** (`kotlin/`, Gradle):
-  - `com.aphrody.fw:aphrody-core:<product.toml version>`
-  - `com.aphrody.fw:aphrody-material3:<product.toml version>`
-  - `com.aphrody.fw:aphrody-rust-ffi:<product.toml version>`
+  - `com.aphrody.fw:aphrody-core:<package.json version>`
+  - `com.aphrody.fw:aphrody-material3:<package.json version>`
+  - `com.aphrody.fw:aphrody-rust-ffi:<package.json version>`
 - **Gate**: `bun tools/kotlin-check.ts` (Gradle and cargo run on the build host).
 - **Pure WGPU / WGSL M3 1.5.0**: `aphrody/assets/shaders/m3_expressive.wgsl` + `crates/aphrody-wayland-wgpu/src/m3_expressive.rs` (35 `MaterialShapes` SDFs, morphing, wavy linear/circular progress, inset focus rings, progressive blur, Liquid/Frosted Glass `kind=7`).
 

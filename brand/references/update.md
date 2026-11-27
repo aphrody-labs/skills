@@ -14,7 +14,7 @@ This command systematically updates:
 
 ### Step 1: Resolve Brand Parameters
 
-Derive from `<args>`, `product.toml`, and existing `docs/brand-guidelines.md`:
+Derive from `<args>`, `package.json`, and existing `docs/brand-guidelines.md`:
 
 **Theme Selection:**
 

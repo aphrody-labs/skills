@@ -13,7 +13,7 @@ description: >-
 
 ## 1. Flat `src/` Workspace Crate Map
 
-`product.toml` sets `crates = "src"`. Every GPUI, GPUI Kit, GPUI Fast, NSH, Dioxus, and WGPU crate lives directly under `src/` with zero external npm/V8/JSC dependencies:
+`package.json` sets `crates = "src"`. Every GPUI, GPUI Kit, GPUI Fast, NSH, Dioxus, and WGPU crate lives directly under `src/` with zero external npm/V8/JSC dependencies:
 
 | Layer | Crate Path | Package Name | Responsibility |
 | :--- | :--- | :--- | :--- |

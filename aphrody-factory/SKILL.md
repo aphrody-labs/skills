@@ -10,7 +10,7 @@ description: >-
 
 ## 1. Build & Verification Matrix
 
-- **Orchestrator** (`product.toml`): `bun bd`, `just`, `depot_tools` (`DEPS`), `ninja`, `mold`, and `bun run aphrody check`.
+- **Orchestrator** (`package.json`): `bun bd`, `just`, `depot_tools` (`DEPS`), `ninja`, `mold`, and `bun run aphrody check`.
 - **Docs & Design Sync**: `bun tools/sync-docs-from-code.ts --check`, `bun tools/design-workflow.ts`, `bun tools/auto-deploy.ts verify`, `bun tools/humanize-check.ts`.
 - **Compiler & LTO**: `rustc` (`opt-level=3`, `lto=fat`, `codegen-units=1`, `panic=abort`), `clang -O3 -flto=full -fuse-ld=mold`, Wasm32 (`-Oz` + `wasm-opt`), Bun AOT (`--compile --aot --trim`).
 - **Windows Cargo Safety**: Never run cold `--workspace` builds on PC CPU; set `$env:RUSTC_WRAPPER = ""` and `$env:CARGO_TARGET_DIR = "$env:USERPROFILE\.cache\cargo-target"` for single-crate checks, or dispatch heavy builds to fleet nodes (`n1` / `n2`).

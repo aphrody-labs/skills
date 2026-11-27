@@ -18,7 +18,7 @@ This skill governs all WebGPU, WGSL, Naga IR, Dawn/Tint, and browser/native GPU 
 
 ## Tooling & Dynamic Discovery
 
-All tools are resolved cross-platform via `PATH` or `bun examples/gpu/verify.ts webgpu` (which reads binary and crate names from `product.toml`):
+All tools are resolved cross-platform via `PATH` or `bun examples/gpu/verify.ts webgpu` (which reads binary and crate names from `package.json`):
 
 1. **`gpui-wgpu`** (`gpui-wgpu` on `PATH` or `target/{debug,release}/gpui-wgpu`):
    Unified WGPU & Naga CLI for aphrody (`vendor/wgpu`).

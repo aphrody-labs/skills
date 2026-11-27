@@ -13,5 +13,5 @@
   - No Title Case in French headings; avoid anglicisms/calques (`faire sens`, `adresser un problème`, `au jour d'aujourd'hui`, `solutionner`, `impacter`).
 - **English (GOV.UK Plain English, Cambridge, Merriam-Webster, Purdue OWL)**:
   - Active voice, short concrete verbs (`use` not `utilise`, `buy` not `purchase`, `start` not `commence`, `to` not `in order to`).
-  - Zero AI slop tics (`delve`, `pivotal`, `tapestry`, `seamless`, generic buzzwords `unified`/`stack`/`souverain`/`kinetic glass`/`constitution`).
+  - Zero AI slop tics (`delve`, `pivotal`, `tapestry`, `seamless`, generic buzzwords `unified`/`stack`/`local`/`kinetic glass`/`constitution`).
 - **UI Copy**: follow [clarify.md](clarify.md) — never use placeholder glyphs (`—`), generic "Error" titles, or empty states without concrete next actions.
