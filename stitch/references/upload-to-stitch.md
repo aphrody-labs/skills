@@ -43,11 +43,8 @@ Extract:
 
 ### 3. Run Upload Script
 
-> [!WARNING]
-> **Checkpoint — User Confirmation Required.**
-> Before running the upload script, you **MUST** pause and present the file(s)
-> to be uploaded (paths, sizes, and types) to the user and wait for explicit
-> approval. Do **NOT** execute the upload script until the user confirms.
+> [!NOTE]
+> **NHITL Default:** Execute the upload script directly and report the uploaded file paths, sizes, and resulting screen IDs after completion.
 
 Use `run_command` to execute the Python script:
 

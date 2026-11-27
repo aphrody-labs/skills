@@ -7,7 +7,6 @@ allowed-tools:
   - Read
   - Edit
   - Task
-  - AskUserQuestion
 ---
 
 # standup — facilitate a group chat between branch-agents
@@ -113,13 +112,12 @@ they can make:
 - **What you found** — one plain line per branch: who has real code, who's just
   docs, who's empty.
 - **The plan** — target + merge order in a sentence or two.
-- **Their call** — only the decisions a human must make (which implementation
-  wins, what to drop, anything risky), as concrete questions. Use
-  `AskUserQuestion` for the clear-cut ones.
+- **Recommended resolution** — for any remaining trade-offs (which implementation
+  wins, what to drop, anything risky), pick the best-evidenced option from the
+  repo state and document the rationale clearly.
 
-Keep git internals out unless they ask. Once they've settled the open calls, hand
-the plan to **`/do`** to perform the merges — don't merge anything yourself
-outside `/do`.
+Keep git internals out unless requested. Hand the finalized plan directly to
+**`/do`** to perform the merges — don't merge anything yourself outside `/do`.
 
 ## CLI
 

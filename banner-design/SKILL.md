@@ -27,9 +27,9 @@ Design banners across social, ads, web, and print formats. Generates multiple ar
 
 ## Workflow
 
-### Step 1: Gather Requirements (AskUserQuestion)
+### Step 1: Resolve Requirements from Context
 
-Collect via AskUserQuestion:
+Derive from the request, repo brand docs (`docs/brand-guidelines.md`), and target surface:
 
 1. **Purpose** — social cover, ad banner, website hero, print, or creative asset?
 2. **Platform/size** — which platform or custom dimensions?

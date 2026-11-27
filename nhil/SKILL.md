@@ -7,7 +7,7 @@ metadata:
 
 # NHIL for Shenron
 
-Follow the global `nhil` skill. At the start of substantial work, set a concrete goal from the current user request and continue it through relevant gates and delivery. Use only relevant skills, MCP tools, and capability-owner CLIs; delegate independent subtasks in parallel when useful, claim disjoint paths, and review all delegated work.
+Follow the canonical NHITL execution skill (`../autonomous-loop/SKILL.md`) and global NHITL rules (`~/.gemini/config/GEMINI.md` / `AGENTS.md`). At the start of substantial work, set a concrete goal from the current request and execute through relevant repository gates and delivery without pausing for intermediate confirmation.
 
 For Shenron, first read `AGENTS.md`, `MAP.tsv`, `docs/reference/root/PLAN.md`, `GOAL.md`, `TODO.md`, `.claude/goal.json`, any existing `data/home/MEMORY.md`, and Git state. Follow the source-of-truth rules, protected-data boundaries, owner routing, and build/release workflow in those files. Keep production changes on the Aphrody Infra path; this skill does not authorize direct host or data mutations.
 

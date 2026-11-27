@@ -12,9 +12,9 @@ This command systematically updates:
 
 ## Workflow
 
-### Step 1: Gather Brand Input
+### Step 1: Resolve Brand Parameters
 
-Use `AskUserQuestion` to collect:
+Derive from `<args>`, `product.toml`, and existing `docs/brand-guidelines.md`:
 
 **Theme Selection:**
 

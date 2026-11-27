@@ -51,12 +51,11 @@ design system in Stitch.
 
 **Two-step design system creation:**
 
-> [!WARNING]
-> **Checkpoint — User Confirmation Required.**
-> Before uploading, you **MUST** pause and infer from repository context for
-> confirmation. Present a summary of the design system you are about to create
-> (display name, key colors, fonts, and roundness) and wait for explicit approval
-> before proceeding. Do **NOT** upload until the user confirms.
+> [!NOTE]
+> **Pre-Upload Verification (NHITL).**
+> Before uploading, log a concise summary of the design system being created
+> (display name, key colors, fonts, and roundness), verify it matches the
+> repository's `DESIGN.md`, and proceed directly with the upload.
 
 1. **Upload `DESIGN.md`**:
    - **Option A (Recommended - Uploader Script)**: Use the modified `upload-to-stitch` Python script which natively handles `.md` files. It base64-encodes the markdown file in-process and sends it to the `/v1/projects/{projectId}/screens:batchCreate` endpoint, bypassing output token limits.

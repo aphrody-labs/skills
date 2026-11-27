@@ -26,12 +26,11 @@ You MUST infer from repository context to choose which strategy to use before pr
 | **Framework** | **Any** | Any |
 | **Output** | **Writes to file — no size limit** | May truncate in agent context |
 
-> [!WARNING]
-> **Checkpoint — User Confirmation Required.**
-> You **MUST** infer from repository context which strategy they prefer before proceeding.
-> Present the comparison table above, recommend Strategy A as the default, and
-> wait for explicit approval. Do **NOT** make the decision yourself or proceed
-> until the user confirms.
+> [!NOTE]
+> **Strategy Selection (NHITL).**
+> Default to **Strategy A (Puppeteer)** whenever the app runs locally without an
+> auth wall; select **Strategy B (Browser Subagent)** automatically when page
+> interaction or authentication is required, and proceed without pausing.
 
 ***
 

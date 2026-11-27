@@ -3,24 +3,22 @@ name: "bun"
 description: "bun reference (CLI, runtime API, upstream docs), bun:ffi bridge to native C ABIs, zero-dependency / zero-bunx package rules with native replacements (Bun.SQL, bun:sqlite, Bun.S3Client, Bun.Image, Bun.serve, Bun.Glob, bun fmt, bun check, bun build --compile). Use BEFORE any choice of JS/TS tool, script, test, format, typecheck, bundling, FFI, SQL, shell, HTTP, or when writing package.json/tsconfig: bun replaces node, npm, npx, bunx, tsc, prettier, biome, oxlint, eslint, vite, vitest, jest, esbuild."
 ---
 
-# bun
+# bun (Single Canonical Reference — Bun 1.4.6 / `fleet.bom.toml`)
 
-Rule: if bun does it, no third-party tool. Check below first, then the upstream docs.
-Version: `bun --version` (the machine runs a canary; do not copy a version number into docs). Command list: `bun --help`; per command: `bun <command> --help`.
+Rule: if Bun does it natively, use zero third-party Node/npm tools.
+Version source of truth: `bun --version` and `aphrody-kit/fleet.bom.toml` (`bun = "1.4.6"`). Command list: `bun --help`; per command: `bun <command> --help`.
 
-## Equivalents
-
-- typecheck: `bun check` (not tsc/tsgo; native, all cores) · lint: `bun lint [--fix]` · format: `bun fmt`, `--check`, `--staged` (not prettier/biome)
-- tests: `bun test` (not vitest/jest) · bundle: `bun build` · standalone executable: `bun compile` or `bun build --compile` (not vite/esbuild/pkg)
-- JS/TS scripts and tooling: `Bun.$`, `Bun.spawn`, `fetch`, `Bun.Glob`, `Bun.file/write` (not node or pwsh). This rule covers JS/TS only; Rust lives in `aphrody-labs/wiki` (`AGENTS.md`).
-- native: `bun:ffi` (dlopen, cc) · data: `bun:sqlite`, `Bun.SQL`, `Bun.redis`, `Bun.s3`
+## Native Equivalents (Zero Legacy npm)
+- **Typecheck / Lint / Format**: `bun check` (not `tsc`/`tsgo`) · `bun lint [--fix]` (not `eslint`/`oxlint`/`biome`) · `bun fmt [--check|--staged]` (not `prettier`/`biome`).
+- **Test / Build / Compile**: `bun test` (not `vitest`/`jest`) · `bun build` / `bun build --compile` (not `vite`/`esbuild`/`webpack`).
+- **Data / Parsers / Crypto / FS**: `Bun.SQL`, `bun:sqlite`, `Bun.redis`, `Bun.s3`, `new Bun.Glob(pat).scanSync(dir)`, `Bun.TOML.parse`, `Bun.YAML.parse`, `Bun.JSON5.parse`, `Bun.XML.parse`, `Bun.markdown`, `Bun.escapeHTML`, `Bun.Archive`, `Bun.zstdCompressSync`, `Bun.Image`, `Bun.password`, `Bun.semver`, `Bun.randomUUIDv7()`, `Bun.cron`, `Bun.serve()`, `Bun.$`, `bun:ffi`.
 
 ## Windows
+- `bun upgrade` extracts with `powershell Expand-Archive` and ignores its exit code; when launched from pwsh 7, clear `PSModulePath=` (`PSModulePath= bun upgrade --canary`).
+- On Windows with winget, avoid duplicate portable winget installs when `%USERPROFILE%\.bun\bin\bun.exe` is already installed.
 
-- `bun upgrade` extracts with `powershell Expand-Archive` and ignores its exit code; launched from pwsh 7, Windows PowerShell inherits pwsh 7's `PSModulePath` and loads an incompatible Archive module (`MethodCountCouldNotFindBest`, then `Failed to verify Bun (code: ENOENT)`). Workaround: `PSModulePath= bun upgrade --canary`, or `ay rt install bun@canary` (also `ay rt run bun@canary -- x.ts`). Observed 2026-11-13 on a 1.4.4 and a canary binary; re-check on the binary in use.
-- The `SHASUMS256.txt` of the `canary` release can lag behind republished archives: check the sha256 `digest` from the GitHub API.
-
-## References
-
-- [references/zero-dep.md](references/zero-dep.md): zero `bunx`, empty `dependencies`, `bun check` without `@types/bun`, canonical package.json/tsconfig, replacement table, code idioms, verification checklist.
-- [references/ffi.md](references/ffi.md): `bun:ffi` bridge to the C ABI (`packages/native`).
+## Progressive References (Single Deduplicated Tree)
+- [references/zero-dep.md](references/zero-dep.md): zero `bunx`, empty `dependencies`, canonical `package.json`/`tsconfig`, replacement table, verification checklist.
+- [references/ffi.md](references/ffi.md): `bun:ffi` bridge to native C ABIs.
+- [references/pure-rust-crates.md](references/pure-rust-crates.md): Bun-inspired pure-Rust (0 JSC) architecture, `zerocopy 0.8`, Thin-LTO + CachyOS workspace laws.
+- Upstream `oven-sh/bun` & `aphrody-labs/bun` (`bun bd`, JSC/WebKit pin, BuildKite, AI policy): `../bun-upstream/SKILL.md` + `../bun-upstream/references/upstream-code-graph.md`.

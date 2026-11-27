@@ -5,7 +5,7 @@ description: "How to contribute to and optimise oven-sh/bun (and our fork aphrod
 
 # bun-upstream
 
-> **Aphrody Repo Strategy**: We keep `oven-sh/bun` intact in root `Cargo.toml` + `src/` + `packages/bun-*` as a live systems-Rust & LTO reference, while assembling our own **pure-Rust, zero-JSC, zero-WebKit, zero-V8** framework & runtime in `crates/` (`crates/Cargo.toml`: `core`, `sys`, `event_loop`, `framework`, `runtime`).
+> **Aphrody Repo Strategy**: Upstream `oven-sh/bun` (and our fork `aphrody-labs/bun` at `~/.claude/src/bun`) stays strictly isolated from our **pure-Rust, zero-JSC** workspaces (`aphrody/crates/`, `ay/crates/`, `aphrody-kit/crates/`). See `../bun/references/pure-rust-crates.md` for workspace laws.
 >
 > **Full Fresh Upstream Code Graph (non-forked `oven-sh/bun` HEAD)**: see `references/upstream-code-graph.md` (144 crates: **129 pure-Rust / 15 JSC**, 1,027 edges, 2.69M Rust lines, 15,273 `#[inline]`, 1,584 `#[cold]`, 0.35 `Box<dyn>` / 10k L, plus `bun_dispatch`, `MiniEventLoop` + `DeferredTaskQueue`, `bun_paths::push_scoped`/`push_inside`, `bun_pod`, `mordant.toml`, `hawk.toml`, `REVIEW.md`).
 

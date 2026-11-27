@@ -34,7 +34,7 @@ This honors `CLAUDE_MEM_WORKER_PORT` env, then `~/.claude-mem/settings.json`, th
 
 ### Step 1: Determine the Project Name
 
-Ask the user which project to analyze if not obvious from context. The project name is typically the directory name of the project (e.g., "tokyo", "my-app"). If the user says "this project", use the current working directory's basename.
+Infer the project name from the request or current working directory basename (e.g., "tokyo", "my-app").
 
 **Worktree Detection:** Before using the directory basename, check if the current directory is a git worktree. In a worktree, the data source is the **parent project**, not the worktree directory itself. Run:
 
@@ -73,15 +73,7 @@ If the response is empty or returns an error, the worker may not be running or t
 
 ### Step 3: Estimate Token Count
 
-Before proceeding, estimate the token count of the fetched timeline (roughly 1 token per 4 characters). Report this to the user:
-
-```
-Timeline fetched: ~X observations, estimated ~Yk tokens.
-This analysis will consume approximately Yk input tokens + ~5-10k output tokens.
-Proceed? (y/n)
-```
-
-Wait for user confirmation before continuing if the timeline exceeds 100K tokens.
+Estimate the token count of the fetched timeline (roughly 1 token per 4 characters), log the estimate (`~X observations, ~Yk tokens`), and proceed directly to Step 4 without blocking.
 
 ### Step 4: Analyze with a Subagent
 

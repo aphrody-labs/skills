@@ -5,23 +5,21 @@ description: Clean Aphrody unified pure-Rust (0 JSC) + Bun 1.4.6 + CachyOS byte-
 
 # Bun 1.4.6 + CachyOS Unified Zero-JSC Workspace Conventions
 
-The legacy forked `oven-sh/bun` source tree (141 C++/JSC/Rust crates) is purged. Upstream Bun engineering laws (`mordant.toml`, `hawk.toml`, `REVIEW.md`, 144-crate code graph in `bun-upstream`) are combined with **CachyOS optimized package flags** (`x86-64-v3`, `lld`, `--gc-sections`, `--icf=safe`, `-z,pack-relative-relocs`, `-z,relro,-z,now`, `Fat-LTO`, `panic = "abort"`, `strip = "symbols"`).
+Canonical engineering rules live in `../bun/references/pure-rust-crates.md` and `../bun/SKILL.md` (single source of truth; zero duplication).
 
-## Clean Repository Topology
+## Factual Repository Topology (Verified 2026-11-27)
 
-1. **Pure-Rust Workspace (`crates/`, `Cargo.toml`, `clippy.toml`, `.cargo/config.toml`)**:
-   - `#![forbid(unsafe_code)]` at workspace level; 0 JSC, 0 WebKit, 0 V8, 0 `bun.lock`, 0 dirty `.ts`/`package.json` tooling scripts.
-   - Core Bun-modeled zero-JSC pillars: `crates/{core,sys,event_loop,framework,runtime,design,tree_sitter,tree_sitter_language}` (`aphrody-rt`).
-   - Domain directories: `crates/{ai,browser,cloud,compiler,dioxus,gaming,gpu,gpui,nsh,os,studio,tools,wasm,xtask}`.
-   - Shipping profiles: `--profile dist` (speed Fat-LTO `opt-level=3`) and `--profile compact` (CachyOS/Bun byte-compact Fat-LTO `opt-level="z"`, `codegen-units=1`, `panic="abort"`, `strip="symbols"`).
-2. **Pure-Bun TypeScript Runtime (`apps/`)**:
-   - `apps/app/` — Unified Super App CLI, `Bun.serve` HTTP/SSE server, `bun:sqlite` WAL store, MCP Code Mode, ACP, Datacenter cluster (`PC + n1/n2/n3 + Cloudflare`), and boundary/graph guards (`bun run app:features`, `bun run app:graph`).
-   - `apps/workers/{edge,material-cdn,media-cdn}` — Cloudflare Workers cleanly separated from `crates/cloud/edge`.
-   - `scripts/` — Standalone Bun/TS repo tooling (`nt/`, `android/aosp/`, `browser/`, `drive/`).
-3. **Shared JS/TS Packages (`packages/`)**:
-   - `packages/{bun-types,astryx,base-ui,kumo}` — 0 `Cargo.toml` inside `packages/`.
-4. **Managed Upstream Bun Patches (`patches/bun/`)**:
-   - Ordered patch series (`patches/bun/series` + `patches/bun/*.patch`) applicable on upstream `oven-sh/bun`.
+1. **Pure-Rust Workspaces (`aphrody/crates/`, `ay/crates/`, `aphrody-kit/crates/`)**:
+   - `#![forbid(unsafe_code)]` on application/core crates; **0 JSC, 0 WebKit, 0 V8, 0 QuickJS** in `Cargo.lock`.
+   - Core primitives: `ay/crates/ay_core`, `aphrody-kit/crates/corelib`; Aphrody pillars: `aphrody/crates/{sys,event_loop,framework,runtime,ai,cloud,compiler,gaming,os,studio,tools,tree_sitter,tree_sitter_language,wasm,web,xtask}`.
+   - Shipping profiles: `lto = "thin"` + `ld.lld` (`--profile release-thin`, `--profile dist`, `--profile compact`) — memory-safe on ~24 GB RAM hosts (no `lto = "fat"` + `codegen-units = 1` OOMs).
+   - Binary/wire parsing: `google/zerocopy 0.8` (`FromBytes`, `IntoBytes`, `Immutable`, `KnownLayout`, `Unaligned`).
+2. **Pure-Bun 1.4.6 TypeScript Runtime (`aphrody/apps/`, `aphrody-kit/packages/`)**:
+   - `aphrody/apps/app/` — Unified Super App CLI, `Bun.serve` HTTP/SSE server, `bun:sqlite` WAL store, Code Mode MCP, ACP, Datacenter cluster (`PC + n1/n2/n3 + Cloudflare`).
+   - `aphrody/.cloudflare/{edge,cdn}` + `aphrody/crates/cloud/edge` — Cloudflare Workers + R2.
+   - `aphrody-kit/packages/*` — Canonical shared `@aphrody/*` packages (governed by `aphrody-kit/fleet.bom.toml`).
+3. **Managed Upstream Bun Patches (`ay/patches/bun/`)**:
+   - Ordered patch series applicable on upstream `oven-sh/bun` (`~/.claude/src/bun` at `66ac57e1a8f`).
 
 ## Byte, RAM & Code Compaction Rules
 

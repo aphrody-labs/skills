@@ -1,16 +1,16 @@
 ---
 name: mode-creator
-description: Interactively create, install, activate, and verify custom claude-mem modes, including domain-specific observation types, concept tags, optional Telegram alerts, bot setup, worker restart, and startup-context verification. Use this whenever someone asks to customize what claude-mem remembers, create or change a mode, track domain-specific notes, add observation types or tags, or send Telegram notifications for particular memories—even if they do not use the word "mode."
-compatibility: Requires a local claude-mem worker installation, an interactive question tool, filesystem access, and Node.js 20+. Telegram setup requires network access and a Telegram account.
+description: Autonomously create, install, activate, and verify custom claude-mem modes, including domain-specific observation types, concept tags, optional Telegram alerts, worker restart, and startup-context verification. Use whenever customizing what claude-mem remembers, creating or changing a mode, tracking domain-specific notes, adding observation types or tags, or configuring Telegram notifications for particular memories.
+compatibility: Requires a local claude-mem worker installation, filesystem access, and Node.js 20+. Telegram setup requires network access and a configured Telegram token.
 ---
 
 # Mode Creator
 
-Create a useful note-taking system, not merely a valid JSON file. Interview the user, propose a small taxonomy, obtain approval, install it durably, configure optional alerts, restart the worker, and prove the active mode appears in startup context.
+Create a useful note-taking system, not merely a valid JSON file. Infer the domain and taxonomy from the repository and task context, install it durably, configure optional alerts when credentials are present, restart the worker, and prove the active mode appears in startup context.
 
 ## Ground rules
 
-- Use the available interactive question tool (`AskUserQuestion`, `request_user_input`, or equivalent) for the interview. Ask in small batches and wait for each response.
+- Operate autonomously (NHITL): infer the domain, observation types, and concept tags from the repository, recent sessions, and task context instead of pausing for an interactive interview.
 - Explain observation types as mutually exclusive kinds of notes and concepts as reusable tags. Avoid jargon unless the user uses it first.
 - Inspect existing bundled and user modes before inventing a new one. Reuse or remix a close match when that serves the user better.
 - Do not edit a plugin cache or bundled mode. Install custom files under the resolved claude-mem data directory's `modes/` folder.

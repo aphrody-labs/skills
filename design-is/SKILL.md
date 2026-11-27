@@ -59,7 +59,7 @@ All artifacts go in `DESIGN-IS-<YYYY-MM-DD>/` at repo root (or the project the u
 
 ### Phase 0: Scope Lock (runs first)
 
-Ask the user (or infer from the request) and write `00-scope.md`:
+Infer from the request and repository context and write `00-scope.md`:
 
 - What is being audited? (live URL, repo path, Figma frame, component name)
 - Who is the primary user, and what is the primary task?
