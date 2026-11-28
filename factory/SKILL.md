@@ -1,5 +1,5 @@
 ---
-name: aphrody-factory
+name: factory
 description: >-
   Aphrody engineering reference: Bun + Rust flat workspace (src/), Fat-LTO/AOT builds,
   CachyOS Linux + Kiri + Asterinas OS, WGPU 30 WGSL dual-mode Hyprland/Gamescope compositor,

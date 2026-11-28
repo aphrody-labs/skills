@@ -5,7 +5,7 @@ description: "In-tree Bun-optimized Tree-sitter 0.28.0 (`crates/tree_sitter` + `
 
 # In-Tree Bun-Optimized Tree-sitter 0.28.0 (`crates/tree_sitter`)
 
-Aphrody vendors and heavily patches upstream `tree-sitter/tree-sitter` (`0.28.0`, base `65e36c5`) directly in-tree at [`crates/tree_sitter`](file:///C:/src/aphrody/crates/tree_sitter) and [`crates/tree_sitter_language`](file:///C:/src/aphrody/crates/tree_sitter_language), routed globally across the root Cargo workspace via `[patch.crates-io]` in [`Cargo.toml`](file:///C:/src/aphrody/Cargo.toml).
+Aphrody vendors and heavily patches upstream `tree-sitter/tree-sitter` (`0.28.0`, base `65e36c5`) directly in-tree at [`crates/tree_sitter`](crates/tree_sitter) and [`crates/tree_sitter_language`](crates/tree_sitter_language), routed globally across the root Cargo workspace via `[patch.crates-io]` in [`Cargo.toml`](Cargo.toml).
 
 ## Framekernel TCB Boundary
 

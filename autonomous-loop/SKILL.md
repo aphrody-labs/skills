@@ -42,7 +42,7 @@ Inside an active Antigravity session, invoke `run_workflow` with `scripts/agy-au
 
 ```python
 run_workflow(
-    ScriptPath="C:/src/aphrody/scripts/agy-autonomous-workflow.py",
+    ScriptPath="scripts/agy-autonomous-workflow.py",
     Description="Aphrody 7-phase autonomous loop",
     Args={"goal": "<objective>", "scope": "<paths>", "dry_run": False},
 )

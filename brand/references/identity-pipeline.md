@@ -1,8 +1,3 @@
----
-name: aphrody-brand
-description: "Declarative product identity pipeline driven by package.json and src/brand. Use when changing product names, domains, URLs, app IDs, icons, or verifying Material 3 baseline and Zed compatibility alignment."
----
-
 # Aphrody Declarative Identity Pipeline
 
 Non-visual product metadata flows from `package.json` (at the `aphrody` repository root). Do not scatter hardcoded product strings across crates.
